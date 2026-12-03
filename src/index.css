@@ -1,0 +1,205 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --emerald-deep: #00A86B;
+    --doomsday-green: #008F55;
+    --toxic-green: #39FF88;
+    --dark-emerald: #003B29;
+    --obsidian-black: #030605;
+    --metallic-silver: #B9C5C0;
+    --dark-metallic: #18221E;
+    --cosmic-green: #B5FFCE;
+  }
+
+  html {
+    background-color: #030605;
+    color: #B5FFCE;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #030605;
+    color: #E6F4EE;
+    overflow-x: hidden;
+  }
+}
+
+/* Typography utilities */
+.font-display {
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 0.05em;
+}
+
+.font-tech {
+  font-family: 'Orbitron', sans-serif;
+}
+
+.font-sans-body {
+  font-family: 'Inter', sans-serif;
+}
+
+/* Metallic Silver Typography */
+.text-metallic {
+  background: linear-gradient(180deg, #F8FCFA 0%, #C6D2CD 45%, #637870 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Metallic Light Sweep Overlay */
+@keyframes metallic-sweep {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.text-metallic-sweep {
+  background: linear-gradient(
+    110deg,
+    #82968e 0%,
+    #d2ded9 35%,
+    #ffffff 50%,
+    #d2ded9 65%,
+    #5f736b 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: metallic-sweep 5.5s ease-in-out infinite;
+}
+
+/* Custom Emerald Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #030605;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #39FF88, #008F55);
+  border-radius: 3px;
+}
+
+/* Subtle Film Grain Overlay */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+/* Vibranium Hexagonal Mesh Texture */
+.vibranium-hex {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='98' viewBox='0 0 56 98'%3E%3Cg fill-rule='evenodd'%3E%3Cg fill='%2300A86B' fill-opacity='0.07'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100' fill='none' stroke='%2300A86B' stroke-opacity='0.14' stroke-width='1'/%3E%3Cpath d='M28 0L28 34L0 50L0 84L28 100L56 84L56 50L28 34' fill='none' stroke='%2339FF88' stroke-opacity='0.06' stroke-width='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Emerald HUD Grid */
+.hud-grid {
+  background-size: 64px 64px;
+  background-image:
+    linear-gradient(to right, rgba(0, 168, 107, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 168, 107, 0.06) 1px, transparent 1px);
+}
+
+/* Slow Artifact & Portal Rotations */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spin-reverse-slow {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 38s linear infinite;
+}
+
+.animate-spin-reverse-slow {
+  animation: spin-reverse-slow 52s linear infinite;
+}
+
+@keyframes float-artifact {
+  0%, 100% {
+    transform: translateY(0px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(2deg);
+  }
+}
+
+.animate-float-artifact {
+  animation: float-artifact 6s ease-in-out infinite;
+}
+
+/* Emerald Lightning Flicker */
+@keyframes lightning-flicker {
+  0%, 92%, 100% {
+    opacity: 0.25;
+  }
+  94% {
+    opacity: 1;
+  }
+  96% {
+    opacity: 0.35;
+  }
+  98% {
+    opacity: 0.95;
+  }
+}
+
+.animate-lightning {
+  animation: lightning-flicker 3.6s ease-in-out infinite;
+}
+
+/* Marquee animation for Winners */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 42s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
